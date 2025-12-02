@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="120dp"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="35dp"
+    app:cardElevation="4dp"
+    android:id="@+id/favorite_card_root">
+
+    <RelativeLayout
+        android:layout_width="403dp"
+        android:layout_height="match_parent"
+        android:background="@color/bottom_nav_background"
+        android:clipToOutline="true">
+
+        <!-- Изображение на весь фон -->
+        <ImageView
+            android:id="@+id/recipe_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/rounded_corner"
+            android:clipToOutline="true"
+            android:contentDescription="Рецепт из избранного"
+            android:scaleType="centerCrop"
+            android:src="@drawable/recipe_kasha_ovsyanka"
+            android:layout_marginLeft="-100dp"/>
+
+        <!-- Дымка снизу (градиент) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="59dp"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginTop="61dp"
+            android:layout_marginBottom="0dp"
+            android:background="@drawable/bottom_gradient"
+            android:layout_marginLeft="-10dp"
+            android:clipToOutline="true" />
+
+        <!-- Кнопка удаления из избранного -->
+        <ImageButton
+            android:id="@+id/btn_remove_favorite"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="80dp"
+
+            android:background="@drawable/circle_background_accent"
+            android:src="@drawable/ic_remove_favorite"
+            app:tint="@color/white"
+            android:contentDescription="Удалить из избранного" />
+
+        <!-- Текст поверх картинки -->
+        <LinearLayout
+            android:layout_width="318dp"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="77dp"
+            android:background="@drawable/rounded_corner_transparent"
+            android:clipToOutline="true"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Заголовок рецепта -->
+            <TextView
+                android:id="@+id/recipe_title"
+                android:layout_width="198dp"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:lineSpacingExtra="4sp"
+                android:text="Смешное\nкушанье"
+                android:textAlignment="viewStart"
+                android:textColor="@color/on_surface"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- Описание -->
+            <TextView
+                android:id="@+id/recipe_description"
+                android:layout_width="185dp"
+                android:layout_height="54dp"
+                android:layout_marginTop="8dp"
+                android:gravity="start"
+                android:text="Это сытное и ароматное блюдо отлично подойдёт для семейного ужина или встречи гостей."
+                android:textAlignment="viewStart"
+                android:textColor="@color/on_surface"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

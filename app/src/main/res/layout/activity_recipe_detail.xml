@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ШАПКА С ИЗОБРАЖЕНИЕМ РЕЦЕПТА -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="280dp">
+
+            <ImageView
+                android:id="@+id/recipe_detail_image"
+                android:layout_width="225dp"
+                android:layout_height="225dp"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginStart="98dp"
+                android:layout_marginEnd="73dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="20dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/recipe_fruit_salad" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/top_gradient" />
+
+            <!-- Кнопка назад -->
+            <!-- Кнопка назад -->
+            <ImageButton
+                android:id="@+id/back_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:background="@android:color/transparent"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/white" />
+
+            <!-- Кнопка "Добавить в избранное" -->
+            <ImageButton
+                android:id="@+id/btn_favorite_detail"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/circle_background_white"
+                android:src="@drawable/ic_remove_favorite"
+                app:tint="@color/accent" />
+
+        </RelativeLayout>
+
+        <!-- КОНТЕЙНЕР С НАЗВАНИЕМ И ТЕГАМИ (ПОД КАРТИНКОЙ) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginTop="-30dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/for_pdf_td"
+            >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+
+                android:padding="10dp"
+                android:gravity="center">
+
+                <!-- Название рецепта по центру -->
+                <TextView
+                    android:id="@+id/recipe_detail_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Овощное Рагу"
+                    android:textColor="@color/black"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <!-- Контейнер для тегов -->
+                <LinearLayout
+                    android:id="@+id/tags_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <!-- Теги будут добавляться динамически -->
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ РЕЦЕПТА -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- СЛАЙДЕР ПРОДУКТОВ -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/produkty_background"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Заголовок слайдера -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Продукты"
+                            android:textColor="@color/black"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <!-- Стрелочка -->
+                        <ImageView
+                            android:id="@+id/arrow_icon"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_arrow_down" />
+
+                    </LinearLayout>
+
+                    <!-- ГОРИЗОНТАЛЬНЫЙ СПИСОК ПРОДУКТОВ (свернутый вид) -->
+                    <HorizontalScrollView
+                        android:id="@+id/products_preview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/products_preview_container"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <!-- Продукты в свернутом виде будут добавляться динамически -->
+
+                        </LinearLayout>
+
+
+
+                    </HorizontalScrollView>
+
+                    <!-- ПОЛНЫЙ ВЕРТИКАЛЬНЫЙ СПИСОК ПРОДУКТОВ (развернутый вид) -->
+                    <LinearLayout
+                        android:id="@+id/products_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <!-- Продукты будут добавляться динамически -->
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- КАРТОЧКА "ПРО РЕЦЕПТ" -->
+
+            <LinearLayout
+                android:id="@+id/pdf_button_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="-10dp"
+                android:layout_marginBottom="10dp"
+                android:orientation="vertical"
+>
+
+                <Button
+                    android:id="@+id/export_pdf_button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@color/for_pdf_td"
+                    android:paddingStart="32dp"
+                    android:paddingTop="16dp"
+                    android:paddingEnd="32dp"
+                    android:paddingBottom="16dp"
+                    android:text="Сохранить в PDF"
+                    android:textColor="@color/black_60" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp">
+
+                <!-- ВЕРХНИЙ БЛОК С ЗАГОЛОВКОМ (только по ширине контента) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+
+                    android:background="@drawable/card_top_rounded"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Про рецепт"
+                        android:textColor="@color/black"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- НИЖНИЙ БЛОК С ОПИСАНИЕМ (соединенный с заголовком) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-2dp"
+                    android:background="@drawable/card_bottom_right_rounded"
+                    android:padding="20dp"
+                    android:paddingTop="22dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:id="@+id/recipe_detail_description"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="6sp"
+                        android:text="Это сытное и ароматное блюдо отлично подойдёт для семейного ужина или встречи гостей. Нежное мясо в сочетании с румяным картофелем и пряным розмарином создаёт неповторимый вкусовой букет. Приготовление не требует особых навыков — справится даже начинающий кулинар."
+                        android:textColor="@color/black"
+                        android:textSize="16sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- КАРТОЧКА "СПОСОБ ПРИГОТОВЛЕНИЯ" -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp">
+
+                <!-- ВЕРХНИЙ БЛОК С ЗАГОЛОВКОМ (только по ширине контента) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+
+                    android:background="@drawable/card_top_rounded"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Способ приготовления"
+                        android:textColor="@color/black"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <!-- НИЖНИЙ БЛОК С ШАГАМИ (соединенный с заголовком) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="-2dp"
+                    android:background="@drawable/card_bottom_right_rounded"
+                    android:padding="20dp"
+                    android:paddingTop="22dp"
+                    android:elevation="2dp">
+
+                    <TextView
+                        android:id="@+id/recipe_steps"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="6sp"
+                        android:text="1. Подготовьте все ингредиенты\n\n2. Нарежьте овощи кубиками\n\n3. Обжарьте лук и морковь\n\n4. Добавьте остальные овощи\n\n5. Тушите под крышкой 20 минут"
+                        android:textColor="@color/black"
+                        android:textSize="16sp" />
+
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="100dp"
+    android:layout_height="120dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bottom_nav_background"
+    android:orientation="vertical"
+    android:gravity="center"
+    >
+
+    <!-- Большая иконка продукта -->
+    <ImageView
+        android:id="@+id/product_chip_icon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_ingredient_default" />
+
+    <!-- Название продукта под картинкой -->
+    <TextView
+        android:id="@+id/product_chip_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:maxLines="2"
+        android:text="Продукт"
+        android:textColor="@color/black_60"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

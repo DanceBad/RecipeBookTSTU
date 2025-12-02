@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/highlight_yellow" android:title="Желтый" />
+    <item android:id="@+id/highlight_green" android:title="Зеленый" />
+    <item android:id="@+id/highlight_blue" android:title="Голубой" />
+    <item android:id="@+id/highlight_orange" android:title="Оранжевый" />
+    <item android:id="@+id/highlight_none" android:title="Без выделения" />
+
+    <item android:id="@+id/highlight_yellow" android:title="Желтый" />
+    <item android:id="@+id/highlight_green" android:title="Зеленый" />
+    <item android:id="@+id/highlight_blue" android:title="Голубой" />
+    <item android:id="@+id/highlight_orange" android:title="Оранжевый" />
+    <item android:id="@+id/highlight_none" android:title="Без выделения" />
+</menu>

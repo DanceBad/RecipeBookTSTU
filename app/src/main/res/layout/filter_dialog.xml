@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    android:background="@android:color/transparent"
+    android:elevation="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/dialog_background"
+        android:padding="24dp"
+        android:clipToOutline="true"
+        android:outlineSpotShadowColor="@color/accent">
+
+        <!-- ЗАГОЛОВОК С ИКОНКОЙ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="28dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_filter"
+                android:layout_marginEnd="12dp"
+                app:tint="@color/accent" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ФИЛЬТРЫ"
+                android:textColor="@color/black_60"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05"
+                android:textAllCaps="true"/>
+
+            <!-- Крестик закрытия -->
+            <ImageButton
+                android:id="@+id/btn_close"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_close"
+                android:visibility="gone"
+                app:tint="@color/black_60" />
+        </LinearLayout>
+
+        <!-- КАТЕГОРИИ С ПРИЯТНЫМ ОТСТУПОМ -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="КАТЕГОРИИ"
+            android:textColor="@color/black_60"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"
+            android:drawablePadding="8dp"/>
+
+        <!-- ЧИПЫ КАТЕГОРИЙ С АКЦЕНТНЫМ ФОНОМ -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_categories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:singleSelection="false"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="8dp">
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Завтрак"
+                android:textAppearance="@style/ChipTextStyle"
+                android:checkable="true"
+                android:clickable="true"
+                app:chipBackgroundColor="@drawable/chip_selector"
+                app:chipStrokeColor="@color/accent"
+                app:chipStrokeWidth="1.5dp"
+                app:chipIcon="@drawable/ic_breakfast"
+                app:chipIconTint="@color/chip_icon_tint"
+                app:chipIconVisible="true"
+                app:chipCornerRadius="20dp"
+                app:chipStartPadding="12dp"
+                app:chipEndPadding="12dp"
+                style="@style/ChipStyle"/>
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Обед"
+                android:textAppearance="@style/ChipTextStyle"
+                android:checkable="true"
+                android:clickable="true"
+                app:chipBackgroundColor="@drawable/chip_selector"
+                app:chipStrokeColor="@color/accent"
+                app:chipStrokeWidth="1.5dp"
+                app:chipIcon="@drawable/ic_lunch"
+                app:chipIconTint="@color/chip_icon_tint"
+                app:chipIconVisible="true"
+                app:chipCornerRadius="20dp"
+                style="@style/ChipStyle"/>
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ужин"
+                android:textAppearance="@style/ChipTextStyle"
+                android:checkable="true"
+                android:clickable="true"
+                app:chipBackgroundColor="@drawable/chip_selector"
+                app:chipStrokeColor="@color/accent"
+                app:chipStrokeWidth="1.5dp"
+                app:chipIcon="@drawable/ic_dinner"
+                app:chipIconTint="@color/chip_icon_tint"
+                app:chipIconVisible="true"
+                app:chipCornerRadius="20dp"
+                style="@style/ChipStyle"/>
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Десерт"
+                android:textAppearance="@style/ChipTextStyle"
+                android:checkable="true"
+                android:clickable="true"
+                app:chipBackgroundColor="@drawable/chip_selector"
+                app:chipStrokeColor="@color/accent"
+                app:chipStrokeWidth="1.5dp"
+                app:chipIcon="@drawable/ic_desert"
+                app:chipIconTint="@color/chip_icon_tint"
+                app:chipIconVisible="true"
+                app:chipCornerRadius="20dp"
+                style="@style/ChipStyle"/>
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- ВРЕМЯ ПРИГОТОВЛЕНИЯ С КРУТЫМ СЛАЙДЕРОМ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="28dp"
+            android:padding="16dp"
+            android:background="@drawable/filter_section_background"
+            android:elevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_timer"
+                    android:tint="@color/black_60"
+                    android:layout_marginEnd="8dp"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="ВРЕМЯ ПРИГОТОВЛЕНИЯ"
+                    android:textColor="@color/black_60"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/time_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="60 МИН"
+                    android:textColor="@color/black_60"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/time_badge"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"/>
+            </LinearLayout>
+
+            <!-- КРУТОЙ СЛАЙДЕР -->
+            <SeekBar
+                android:id="@+id/time_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="120"
+                android:progress="60"
+                android:progressTint="@color/accent"
+                android:thumb="@drawable/custom_thumb"
+                android:thumbTint="@color/accent"/>
+
+            <!-- ШКАЛА ПОД СЛАЙДЕРОМ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="0 мин"
+                    android:textColor="#999999"
+                    android:textSize="12sp"
+                    android:gravity="start"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="30 мин"
+                    android:textColor="#999999"
+                    android:textSize="12sp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="60 мин"
+                    android:textColor="#999999"
+                    android:textSize="12sp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="90 мин"
+                    android:textColor="#999999"
+                    android:textSize="12sp"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="120 мин"
+                    android:textColor="#999999"
+                    android:textSize="12sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- СЛОЖНОСТЬ В ОТДЕЛЬНОМ БЛОКЕ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="32dp"
+            android:padding="16dp"
+            android:background="@drawable/filter_section_background"
+            android:elevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_difficulty"
+                    android:tint="@color/black_60"
+                    android:layout_marginEnd="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="СЛОЖНОСТЬ"
+                    android:textColor="@color/black_60"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- КРУТЫЕ ЧИПЫ СЛОЖНОСТИ -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_difficulty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:singleSelection="true"
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="8dp">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_easy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Легко"
+                    android:textColor="@color/black_60"
+                    android:checkable="true"
+                    android:clickable="true"
+                    app:chipBackgroundColor="@drawable/difficulty_chip_selector"
+                    app:chipCornerRadius="16dp"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Средне"
+                    android:textColor="@color/black_60"
+                    android:checkable="true"
+                    android:clickable="true"
+                    app:chipBackgroundColor="@drawable/difficulty_chip_selector"
+                    app:chipCornerRadius="16dp"/>
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_hard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Сложно"
+                    android:textColor="@color/black_60"
+                    android:checkable="true"
+                    android:clickable="true"
+                    app:chipBackgroundColor="@drawable/difficulty_chip_selector"
+                    app:chipCornerRadius="16dp"/>
+
+            </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
+
+        <!-- КНОПКИ В СТИЛЕ MATERIAL 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:weightSum="2"
+            android:layout_marginTop="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_reset"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="СБРОСИТЬ"
+                android:textColor="@color/accent"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.03"
+                app:backgroundTint="@color/chip_background"
+                app:cornerRadius="26dp"
+                style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_apply"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="ПРИМЕНИТЬ"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.03"
+                app:backgroundTint="@color/accent"
+                app:cornerRadius="26dp"
+                style="@style/Widget.Material3.Button"
+                android:elevation="4dp"/>
+
+        </LinearLayout>
+
+        <!-- КОЛИЧЕСТВО НАЙДЕННЫХ РЕЦЕПТОВ -->
+        <TextView
+            android:id="@+id/filter_results_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Найдено рецептов: 0"
+            android:textColor="#666666"
+            android:textSize="14sp"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+</ScrollView>

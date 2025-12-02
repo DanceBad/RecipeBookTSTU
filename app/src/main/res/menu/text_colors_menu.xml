@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/color_black" android:title="Черный" />
+    <item android:id="@+id/color_red" android:title="Красный" />
+    <item android:id="@+id/color_blue" android:title="Синий" />
+    <item android:id="@+id/color_green" android:title="Зеленый" />
+    <item android:id="@+id/color_purple" android:title="Фиолетовый" />
+
+        <item android:id="@+id/color_black" android:title="Черный" />
+        <item android:id="@+id/color_red" android:title="Красный" />
+        <item android:id="@+id/color_blue" android:title="Синий" />
+        <item android:id="@+id/color_green" android:title="Зеленый" />
+        <item android:id="@+id/color_purple" android:title="Фиолетовый" />
+
+</menu>

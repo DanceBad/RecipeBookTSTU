@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="gray">#FF9E9E9E</color>
+    <color name="accent">#FCD2CA</color>
+    <color name="black_60">#3D3838</color>
+
+    <color name="primary">#F4BAAD</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#EADDFF</color>
+    <color name="on_primary_container">#21005D</color>
+
+    <color name="surface">#FFFBFE</color>
+    <color name="on_surface">#1C1B1F</color>
+    <color name="surface_container">#F3EDF7</color>
+    <color name="outline_variant">#CAC4D0</color>
+
+    <color name="chip_unselected">#F5F5F5</color>
+    <color name="chip_stroke">#E0E0E0</color>
+
+    <color name="bottom_nav_color">#5B3B2A</color>
+    <color name="bottom_nav_background">#F6E4E4</color>
+
+    <color name="bottom_nav_color_selected">#A4FF6750</color>
+    <color name="bottom_nav_color_unselected">#FF9E9E9E</color>
+    <color name="bottom_nav_surface">#FFFBFE</color>
+
+    <color name="chip_background">#F5F5F5</color>
+    <color name="produkty_background">#F2D3D3</color>
+
+    <color name="chip_background_selected">#FF6750A4</color>
+    <color name="difficulty_selected">#E8F5E9</color>
+    <color name="time_badge_background">#F8F9FA</color>
+    <color name="chip_icon_tint">#666666</color>
+
+    <color name="for_pdf_td">#FFE0E1</color>
+</resources>

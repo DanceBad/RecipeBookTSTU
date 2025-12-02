@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Базовые стили для чипов -->
+    <style name="ChipTextStyle">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/black_60</item>
+    </style>
+
+    <style name="ChipStyle">
+        <item name="chipMinTouchTargetSize">48dp</item>
+        <item name="chipStartPadding">12dp</item>
+        <item name="chipEndPadding">12dp</item>
+    </style>
+
+    <style name="DifficultyChipStyle">
+        <item name="android:layout_margin">4dp</item>
+        <item name="chipMinHeight">44dp</item>
+    </style>
+
+
+</resources>

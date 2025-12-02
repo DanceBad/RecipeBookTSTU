@@ -1,0 +1,43 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Базовая тема ВСЕГДА СВЕТЛАЯ (DayNight.NoActionBar заменяем на Light.NoActionBar) -->
+    <style name="Base.Theme.RecipeBookTSTU" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+
+        <!-- Дополнительные настройки для светлой темы -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:forceDarkAllowed">false</item> <!-- Отключаем Force Dark -->
+    </style>
+
+    <!-- Основная тема приложения -->
+    <style name="Theme.RecipeBookTSTU" parent="Base.Theme.RecipeBookTSTU" />
+
+    <!-- ТЕМА БЕЗ ACTION BAR ДЛЯ RECIPE DETAIL ACTIVITY -->
+    <style name="Theme.RecipeBookTSTU.NoActionBar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <!-- Альтернативная светлая тема (если нужно) -->
+    <style name="Theme.AppCompat.Light.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+    </style>
+</resources>

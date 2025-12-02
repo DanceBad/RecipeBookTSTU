@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/size_small" android:title="Маленький" />
+    <item android:id="@+id/size_normal" android:title="Обычный" />
+    <item android:id="@+id/size_large" android:title="Большой" />
+    <item android:id="@+id/size_huge" android:title="Огромный" />
+</menu>
